@@ -7,10 +7,10 @@
   const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   const CATEGORIES = [
-    { id: "ai", name: "AI & Privacy", color: "var(--lime)" },
-    { id: "docs", name: "Documents", color: "var(--amber)" },
-    { id: "dev", name: "Developer", color: "var(--cyan)" },
-    { id: "everyday", name: "Everyday & Business", color: "var(--rose)" },
+    { id: "ai", name: "AI & Privacy", color: "#2f9e44" },
+    { id: "docs", name: "Documents", color: "#e8590c" },
+    { id: "dev", name: "Developer", color: "#1971c2" },
+    { id: "everyday", name: "Everyday & Business", color: "#c2255c" },
   ];
   const catName = (id) => (CATEGORIES.find((c) => c.id === id) || {}).name || id;
   const catColor = (id) => (CATEGORIES.find((c) => c.id === id) || {}).color || "var(--muted)";
@@ -45,6 +45,30 @@
     { id: "image-resize", cat: "everyday", icon: "⤢", name: "Image Resizer & Compressor", desc: "Resize and compress images to a smaller file, locally." },
     { id: "case", cat: "everyday", icon: "Aa", name: "Case Converter", desc: "UPPER, lower, Title, camelCase, snake_case and more." },
     { id: "lorem", cat: "everyday", icon: "≋", name: "Lorem Ipsum Generator", desc: "Placeholder paragraphs for designs and mockups." },
+    { id: "unit-converter", cat: "everyday", icon: "⇄", name: "Unit Converter", desc: "Length, weight, volume, area, speed, data, time and temperature." },
+    { id: "percentage", cat: "everyday", icon: "%", name: "Percentage Calculator", desc: "Percent of a number, percentage change and discounts." },
+    { id: "age", cat: "everyday", icon: "🎂", name: "Age Calculator", desc: "Exact age in years, months and days, plus days to your next birthday." },
+    { id: "date-diff", cat: "everyday", icon: "📅", name: "Date Difference", desc: "Days, weeks and working days between two dates." },
+    { id: "bmi", cat: "everyday", icon: "♥", name: "BMI Calculator", desc: "Body mass index with category and healthy weight range." },
+    { id: "number-words", cat: "everyday", icon: "१२३", name: "Number to Words (Indian)", desc: "Convert amounts to words with lakh and crore, for cheques and invoices." },
+    { id: "timer", cat: "everyday", icon: "⏱", name: "Timer, Stopwatch & Pomodoro", desc: "Countdown timer, stopwatch with laps, and 25-minute focus sessions." },
+    { id: "image-convert", cat: "everyday", icon: "🖼", name: "Image Format Converter", desc: "Convert between JPG, PNG and WebP locally. Metadata is stripped too." },
+    { id: "favicon", cat: "dev", icon: "★", name: "Favicon Generator", desc: "Turn an image or letter into favicon PNGs in every common size." },
+    { id: "csv-json", cat: "dev", icon: "⇌", name: "CSV ⇄ JSON Converter", desc: "Convert spreadsheets to JSON and back, quotes handled properly." },
+    { id: "sql", cat: "dev", icon: "🗄", name: "SQL Formatter", desc: "Make messy SQL readable with keyword line breaks." },
+    { id: "cron", cat: "dev", icon: "🕐", name: "Cron Explainer", desc: "Translate a cron expression into plain English." },
+    { id: "chmod", cat: "dev", icon: "🔐", name: "Chmod Calculator", desc: "Octal to symbolic file permissions, with the ready command." },
+    { id: "subnet", cat: "dev", icon: "🌐", name: "IP Subnet Calculator", desc: "Network, broadcast, netmask and usable hosts from CIDR." },
+    { id: "color-convert", cat: "dev", icon: "🎨", name: "Color Converter", desc: "HEX to RGB and HSL, with a live preview swatch." },
+    { id: "gradient", cat: "dev", icon: "🌈", name: "CSS Gradient Generator", desc: "Pick two colors and an angle, copy the CSS." },
+    { id: "meta-tags", cat: "dev", icon: "🏷", name: "Meta Tag Generator", desc: "SEO, Open Graph and Twitter card tags for your page." },
+    { id: "utm", cat: "dev", icon: "🔗", name: "UTM Link Builder", desc: "Build campaign tracking links that stay clean and consistent." },
+    { id: "slug", cat: "dev", icon: "—", name: "Slug Generator", desc: "Turn any title into a clean URL slug." },
+    { id: "line-tools", cat: "docs", icon: "☰", name: "Line Tools", desc: "Remove duplicate lines, sort, reverse, trim or number lines." },
+    { id: "find-replace", cat: "docs", icon: "🔎", name: "Find & Replace", desc: "Replace text everywhere, with optional regex and case matching." },
+    { id: "invoice", cat: "docs", icon: "🧾", name: "Invoice Generator", desc: "Simple GST invoice with items and totals. Print or save as PDF." },
+    { id: "signature", cat: "docs", icon: "✍", name: "Signature Maker", desc: "Draw your signature and download it as a transparent PNG." },
+    { id: "text-speech", cat: "ai", icon: "🔊", name: "Text to Speech", desc: "Listen to any text read aloud by your browser. Nothing is uploaded." },
   ];
 
   /* ---------- state ---------- */
@@ -622,7 +646,7 @@
     },
 
     "json": (panel) => {
-      panel.innerHTML = field("JSON input", textArea("jsIn", '{"name":"LocalBench","local":true,"tools":28}')) +
+      panel.innerHTML = field("JSON input", textArea("jsIn", '{"name":"LocalBench","local":true,"tools":53}')) +
         actions(btn("jsFormat", "Format", true) + btn("jsMinify", "Minify") + btn("jsSample", "Load sample") + btn("jsCopy", "Copy result")) +
         '<div id="jsMsg"></div>' + outputBox("jsOut");
       const run = (indent) => {
@@ -639,7 +663,7 @@
       };
       $("#jsFormat", panel).onclick = () => run(2);
       $("#jsMinify", panel).onclick = () => run(0);
-      $("#jsSample", panel).onclick = () => { $("#jsIn", panel).value = '{"name":"LocalBench","local":true,"tools":28,"categories":["AI & Privacy","Documents","Developer","Everyday"]}'; run(2); };
+      $("#jsSample", panel).onclick = () => { $("#jsIn", panel).value = '{"name":"LocalBench","local":true,"tools":53,"categories":["AI & Privacy","Documents","Developer","Everyday"]}'; run(2); };
       $("#jsCopy", panel).onclick = () => { const out = run(2); if (out) copyText(out, "JSON copied"); };
       if (pendingFile) pendingFile.text().then((t) => { $("#jsIn", panel).value = t; run(2); });
     },
@@ -978,6 +1002,569 @@
       $("#loCopy", panel).onclick = () => copyText($("#loOut", panel).textContent, "Lorem ipsum copied");
       gen();
     },
+    "unit-converter": (panel) => {
+      const cats = { length: ["m", "km", "cm", "mm", "mi", "yd", "ft", "in"], weight: ["kg", "g", "mg", "t", "lb", "oz"],
+        volume: ["l", "ml", "gal", "cup", "tbsp", "tsp"], area: ["sqm", "sqkm", "sqft", "acre", "hectare"],
+        speed: ["kmh", "mph", "ms", "knot"], data: ["b", "kb", "mb", "gb", "tb"], time: ["s", "min", "h", "day", "week"],
+        temperature: ["c", "f", "k"] };
+      panel.innerHTML = '<div class="row">' + field("Category", '<select id="ucCat">' + Object.keys(cats).map((c) => '<option value="' + c + '">' + c[0].toUpperCase() + c.slice(1) + "</option>").join("") + "</select>") +
+        field("Value", '<input type="number" id="ucVal" value="1" step="any">') + "</div>" +
+        '<div class="row">' + field("From", '<select id="ucFrom"></select>') +
+        field("To", '<select id="ucTo"></select>') + "</div>" +
+        actions(btn("ucSwap", "Swap units")) + '<div id="ucOut"></div>';
+      const fillUnits = () => {
+        const units = cats[$("#ucCat", panel).value];
+        $("#ucFrom", panel).innerHTML = units.map((u) => "<option>" + u + "</option>").join("");
+        $("#ucTo", panel).innerHTML = units.map((u) => "<option>" + u + "</option>").join("");
+        $("#ucTo", panel).selectedIndex = Math.min(1, units.length - 1);
+      };
+      const update = () => {
+        try {
+          const r = L.convertUnit($("#ucVal", panel).value, $("#ucCat", panel).value, $("#ucFrom", panel).value, $("#ucTo", panel).value);
+          $("#ucOut", panel).innerHTML = '<div class="stat-row"><div class="stat"><strong>' +
+            (Math.abs(r) >= 0.001 || r === 0 ? r.toLocaleString(undefined, { maximumFractionDigits: 6 }) : r.toExponential(4)) +
+            "</strong><span>" + esc($("#ucTo", panel).value) + "</span></div></div>";
+        } catch (e) { $("#ucOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $("#ucCat", panel).addEventListener("change", () => { fillUnits(); update(); });
+      ["ucVal", "ucFrom", "ucTo"].forEach((id) => $("#" + id, panel).addEventListener("input", update));
+      $("#ucSwap", panel).onclick = () => {
+        const from = $("#ucFrom", panel).value;
+        $("#ucFrom", panel).value = $("#ucTo", panel).value;
+        $("#ucTo", panel).value = from; update();
+      };
+      fillUnits(); update();
+    },
+
+    "percentage": (panel) => {
+      panel.innerHTML = '<div class="row">' + field("First number", '<input type="number" id="pcA" value="15" step="any">') +
+        field("Second number", '<input type="number" id="pcB" value="2000" step="any">') +
+        field("Calculate", '<select id="pcMode"><option value="of">A% of B</option><option value="what">A is what % of B</option>' +
+        '<option value="change">% change from A to B</option><option value="discount">B after A% discount</option></select>') + "</div>" +
+        '<div id="pcOut"></div>';
+      const update = () => {
+        try {
+          const r = L.percentageCalc($("#pcA", panel).value, $("#pcB", panel).value, $("#pcMode", panel).value);
+          $("#pcOut", panel).innerHTML = '<div class="stat-row"><div class="stat"><strong>' + r.result.toLocaleString() +
+            "</strong><span>" + esc(r.label) + "</span></div></div>";
+        } catch (e) { $("#pcOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $$("input,select", panel).forEach((el) => el.addEventListener("input", update));
+      update();
+    },
+
+    "age": (panel) => {
+      panel.innerHTML = field("Date of birth", '<input type="date" id="ageDob" value="2000-01-15">') + '<div id="ageOut"></div>';
+      const update = () => {
+        try {
+          const r = L.ageCalc($("#ageDob", panel).value);
+          $("#ageOut", panel).innerHTML = '<div class="stat-row">' +
+            '<div class="stat"><strong>' + r.years + "y " + r.months + "m " + r.days + 'd</strong><span>exact age</span></div>' +
+            '<div class="stat"><strong>' + r.totalDays.toLocaleString() + '</strong><span>days lived</span></div>' +
+            '<div class="stat"><strong>' + r.totalWeeks.toLocaleString() + '</strong><span>weeks lived</span></div>' +
+            '<div class="stat"><strong>' + r.daysToBirthday + '</strong><span>days to next birthday</span></div></div>';
+        } catch (e) { $("#ageOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $("#ageDob", panel).addEventListener("input", update);
+      update();
+    },
+
+    "date-diff": (panel) => {
+      const today = new Date().toISOString().slice(0, 10);
+      panel.innerHTML = '<div class="row">' + field("From", '<input type="date" id="ddA" value="' + today + '">') +
+        field("To", '<input type="date" id="ddB" value="2027-01-01">') + "</div>" + '<div id="ddOut"></div>';
+      const update = () => {
+        try {
+          const r = L.dateDiff($("#ddA", panel).value, $("#ddB", panel).value);
+          $("#ddOut", panel).innerHTML = '<div class="stat-row">' +
+            '<div class="stat"><strong>' + r.days.toLocaleString() + '</strong><span>days</span></div>' +
+            '<div class="stat"><strong>' + r.weeks + "w " + r.extraDays + 'd</strong><span>weeks + days</span></div>' +
+            '<div class="stat"><strong>' + r.workingDays.toLocaleString() + '</strong><span>working days (Mon–Fri)</span></div>' +
+            '<div class="stat"><strong>' + r.monthsApprox + '</strong><span>months (approx)</span></div>' +
+            '<div class="stat"><strong>' + r.yearsApprox + '</strong><span>years (approx)</span></div></div>';
+        } catch (e) { $("#ddOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $$("input", panel).forEach((el) => el.addEventListener("input", update));
+      update();
+    },
+
+    "bmi": (panel) => {
+      panel.innerHTML = '<div class="row">' + field("Weight (kg)", '<input type="number" id="bmiW" value="68" min="1" step="any">') +
+        field("Height (cm)", '<input type="number" id="bmiH" value="172" min="1" step="any">') + "</div>" +
+        '<div id="bmiOut"></div><p class="note">BMI is a rough screening number, not a health diagnosis. Muscle, age and body type matter too.</p>';
+      const update = () => {
+        try {
+          const r = L.bmiCalc($("#bmiW", panel).value, $("#bmiH", panel).value);
+          $("#bmiOut", panel).innerHTML = '<div class="stat-row">' +
+            '<div class="stat"><strong>' + r.bmi + '</strong><span>your BMI</span></div>' +
+            '<div class="stat"><strong>' + esc(r.category) + '</strong><span>category</span></div>' +
+            '<div class="stat"><strong>' + r.healthyMin + "–" + r.healthyMax + ' kg</strong><span>healthy range for your height</span></div></div>';
+        } catch (e) { $("#bmiOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $$("input", panel).forEach((el) => el.addEventListener("input", update));
+      update();
+    },
+
+    "number-words": (panel) => {
+      panel.innerHTML = field("Amount (₹)", '<input type="number" id="nwIn" value="123456" step="any">') +
+        actions(btn("nwCopy", "Copy words", true)) + outputBox("nwOut", true) +
+        '<p class="note">Indian system: thousand, lakh, crore. Handy for cheques and invoice totals.</p>';
+      const update = () => {
+        try {
+          const words = L.numberToWordsIndian($("#nwIn", panel).value);
+          $("#nwOut", panel).textContent = words + " Rupees Only";
+          return words + " Rupees Only";
+        } catch (e) { $("#nwOut", panel).textContent = e.message; return ""; }
+      };
+      $("#nwIn", panel).addEventListener("input", update);
+      $("#nwCopy", panel).onclick = () => copyText(update(), "Words copied");
+      update();
+    },
+
+    "timer": (panel) => {
+      panel.innerHTML = '<div class="timer-display" id="tmDisplay">25:00</div>' +
+        '<div class="actions">' + btn("tmPomodoro", "Pomodoro 25m", true) + btn("tmBreak", "Break 5m") +
+        btn("tmCustomBtn", "Custom timer") + btn("tmStopwatch", "Stopwatch") + "</div>" +
+        '<div class="row" id="tmCustomRow" hidden>' + field("Minutes", '<input type="number" id="tmMin" value="10" min="1" max="600">') + "</div>" +
+        actions(btn("tmStart", "Start", true) + btn("tmPause", "Pause") + btn("tmReset", "Reset") + btn("tmLap", "Lap")) +
+        '<div id="tmLaps"></div><p class="note">Keep this tab open — the timer pauses if the browser sleeps the tab for long.</p>';
+      let mode = "countdown", total = 25 * 60, remaining = total, elapsed = 0, running = false, timerId = null, laps = [];
+      const fmt = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+      const draw = () => { $("#tmDisplay", panel).textContent = fmt(mode === "stopwatch" ? elapsed : remaining); };
+      const stop = () => { running = false; clearInterval(timerId); };
+      const setCountdown = (minutes) => { stop(); mode = "countdown"; total = remaining = minutes * 60; laps = []; $("#tmLaps", panel).innerHTML = ""; draw(); };
+      $("#tmPomodoro", panel).onclick = () => setCountdown(25);
+      $("#tmBreak", panel).onclick = () => setCountdown(5);
+      $("#tmCustomBtn", panel).onclick = () => { $("#tmCustomRow", panel).hidden = false; setCountdown(Math.max(1, Number($("#tmMin", panel).value) || 10)); };
+      $("#tmMin", panel).addEventListener("input", (e) => setCountdown(Math.max(1, Number(e.target.value) || 1)));
+      $("#tmStopwatch", panel).onclick = () => { stop(); mode = "stopwatch"; elapsed = 0; laps = []; $("#tmLaps", panel).innerHTML = ""; draw(); };
+      $("#tmStart", panel).onclick = () => {
+        if (running) return;
+        running = true;
+        timerId = setInterval(() => {
+          if (mode === "stopwatch") elapsed += 1;
+          else {
+            remaining -= 1;
+            if (remaining <= 0) { remaining = 0; stop(); toast("Time is up ⏰"); }
+          }
+          draw();
+        }, 1000);
+      };
+      $("#tmPause", panel).onclick = stop;
+      $("#tmReset", panel).onclick = () => { stop(); if (mode === "stopwatch") elapsed = 0; else remaining = total; laps = []; $("#tmLaps", panel).innerHTML = ""; draw(); };
+      $("#tmLap", panel).onclick = () => {
+        if (mode !== "stopwatch") { toast("Laps work in stopwatch mode"); return; }
+        laps.push(elapsed);
+        $("#tmLaps", panel).innerHTML = '<ul class="file-list">' + laps.map((l, i) => "<li><span>Lap " + (i + 1) + "</span><span>" + fmt(l) + "</span></li>").join("") + "</ul>";
+      };
+      draw();
+    },
+
+    "image-convert": (panel) => {
+      panel.innerHTML = '<div class="row">' + field("Convert to", '<select id="icFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>') +
+        field('Quality: <span id="icQLabel">90</span>%', '<input type="range" id="icQ" min="10" max="100" value="90">') + "</div>" +
+        '<div id="icBody"></div>';
+      const body = $("#icBody", panel);
+      $("#icQ", panel).addEventListener("input", (e) => { $("#icQLabel", panel).textContent = e.target.value; });
+      const handle = async (files) => {
+        const file = files[0]; if (!file) return;
+        try {
+          const { img } = await readImage(file);
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          const type = $("#icFormat", panel).value;
+          if (type === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+          ctx.drawImage(img, 0, 0);
+          const blob = await new Promise((res) => canvas.toBlob(res, type, Number($("#icQ", panel).value) / 100));
+          if (!blob) throw new Error("That format is not supported by this browser.");
+          const ext = type.split("/")[1].replace("jpeg", "jpg");
+          body.innerHTML = '<p class="success">' + esc(file.name) + " (" + fmtBytes(file.size) + ") → " + ext.toUpperCase() +
+            " (" + fmtBytes(blob.size) + "), " + img.naturalWidth + " × " + img.naturalHeight + " px. Metadata stripped.</p>" +
+            '<img class="preview-img" alt="Converted image preview" src="' + URL.createObjectURL(blob) + '">' +
+            actions(btn("icDownload", "Download " + ext.toUpperCase(), true));
+          $("#icDownload", body).onclick = () => download(blob, file.name.replace(/\.[^.]+$/, "") + "." + ext);
+        } catch (e) { body.innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      fileDrop(panel, "image/*", false, handle, "Drop an image to convert it");
+      if (pendingFile) handle([pendingFile]);
+    },
+
+    "favicon": (panel) => {
+      panel.innerHTML = '<div class="row">' + field("Or type a letter / emoji", '<input type="text" id="fvLetter" value="L" maxlength="2">') +
+        field("Background", '<input type="color" id="fvBg" value="#7C5CFF">') + "</div>" +
+        actions(btn("fvLetterGo", "Generate from letter", true)) + '<div id="fvBody"></div>' +
+        '<p class="note">Downloads PNGs at 16, 32, 48, 180 and 512 px. Add them with a link tag in your page head.</p>';
+      const body = $("#fvBody", panel);
+      const makeSizes = (draw) => {
+        body.innerHTML = '<div class="swatches" id="fvOut"></div>';
+        [16, 32, 48, 180, 512].forEach((size) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = size;
+          draw(canvas.getContext("2d"), size);
+          const wrap = document.createElement("div");
+          wrap.className = "stat";
+          wrap.innerHTML = "<strong>" + size + "×" + size + "</strong>";
+          canvas.style.width = "48px"; canvas.style.height = "48px"; canvas.style.imageRendering = "pixelated";
+          const dl = document.createElement("button");
+          dl.type = "button"; dl.className = "btn btn-small"; dl.textContent = "Download";
+          dl.onclick = () => canvas.toBlob((blob) => download(blob, "favicon-" + size + "x" + size + ".png"), "image/png");
+          wrap.appendChild(canvas); wrap.appendChild(dl);
+          $("#fvOut", body).appendChild(wrap);
+        });
+      };
+      $("#fvLetterGo", panel).onclick = () => makeSizes((ctx, size) => {
+        ctx.fillStyle = $("#fvBg", panel).value;
+        ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.22); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 " + size * 0.58 + "px system-ui, sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText($("#fvLetter", panel).value || "L", size / 2, size / 2 + size * 0.03);
+      });
+      fileDrop(panel, "image/*", false, async (files) => {
+        const file = files[0]; if (!file) return;
+        try {
+          const { img } = await readImage(file);
+          makeSizes((ctx, size) => {
+            const scale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+            const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+            ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+          });
+        } catch (e) { body.innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      }, "…or drop an image to use as favicon");
+    },
+
+    "csv-json": (panel) => {
+      panel.innerHTML = field("Input", textArea("cjIn", "name,city,role\nSaif,Ahmedabad,Engineer\nAsha,Pune,Designer")) +
+        actions(btn("cjToJson", "CSV → JSON", true) + btn("cjToCsv", "JSON → CSV") + btn("cjCopy", "Copy result") + btn("cjDownload", "Download")) +
+        '<div id="cjMsg"></div>' + outputBox("cjOut");
+      let lastExt = "json";
+      const run = (toJson) => {
+        try {
+          const out = toJson ? JSON.stringify(L.csvToJson($("#cjIn", panel).value), null, 2) : L.jsonToCsv($("#cjIn", panel).value);
+          lastExt = toJson ? "json" : "csv";
+          $("#cjOut", panel).textContent = out;
+          $("#cjMsg", panel).innerHTML = '<p class="success">Converted ✓</p>';
+          return out;
+        } catch (e) {
+          $("#cjMsg", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>";
+          return "";
+        }
+      };
+      $("#cjToJson", panel).onclick = () => run(true);
+      $("#cjToCsv", panel).onclick = () => run(false);
+      $("#cjCopy", panel).onclick = () => { const out = $("#cjOut", panel).textContent; if (out) copyText(out, "Copied"); };
+      $("#cjDownload", panel).onclick = () => {
+        const out = $("#cjOut", panel).textContent;
+        if (out) download(new Blob([out], { type: "text/plain" }), "converted." + lastExt);
+      };
+      if (pendingFile) pendingFile.text().then((t) => { $("#cjIn", panel).value = t; run(true); });
+    },
+
+    "sql": (panel) => {
+      panel.innerHTML = field("SQL query", textArea("sqlIn", "select id, name from users where city='Ahmedabad' and active=1 order by created_at desc limit 20")) +
+        actions(btn("sqlGo", "Format SQL", true) + btn("sqlCopy", "Copy formatted")) + outputBox("sqlOut") +
+        '<p class="note">Basic keyword formatting — it does not change your query logic. Always eyeball before running.</p>';
+      const run = () => {
+        try { $("#sqlOut", panel).textContent = L.formatSql($("#sqlIn", panel).value); }
+        catch (e) { $("#sqlOut", panel).textContent = e.message; }
+      };
+      $("#sqlGo", panel).onclick = run;
+      $("#sqlCopy", panel).onclick = () => copyText($("#sqlOut", panel).textContent, "SQL copied");
+      run();
+    },
+
+    "cron": (panel) => {
+      panel.innerHTML = field("Cron expression", '<input type="text" id="cronIn" value="30 9 * * 1-5">') +
+        '<div id="cronOut"></div>' +
+        '<p class="note">Fields: minute, hour, day of month, month, day of week (0 = Sunday). Try <code>*/15 * * * *</code> or <code>0 0 1 * *</code>.</p>';
+      const update = () => {
+        try {
+          $("#cronOut", panel).innerHTML = '<div class="output plain">Runs at ' + esc(L.explainCron($("#cronIn", panel).value)) + ".</div>";
+        } catch (e) { $("#cronOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $("#cronIn", panel).addEventListener("input", update);
+      update();
+    },
+
+    "chmod": (panel) => {
+      panel.innerHTML = field("Octal permission", '<input type="text" id="chIn" value="755" maxlength="3">') +
+        '<div class="actions">' + ["755", "644", "777", "600", "400"].map((v) => '<button type="button" class="btn btn-small" data-chmod="' + v + '">' + v + "</button>").join("") + "</div>" +
+        '<div id="chOut"></div>';
+      const update = () => {
+        try {
+          const r = L.chmodCalc($("#chIn", panel).value);
+          $("#chOut", panel).innerHTML = metaTable(r.perms.map((p) => [p.who, p.symbolic + " — " +
+            [p.read && "read", p.write && "write", p.execute && "execute"].filter(Boolean).join(", ") || "no access"])) +
+            '<div class="output">' + esc(r.symbolic) + "\n" + esc(r.command) + "</div>" +
+            (r.octal === "777" ? '<p class="error">777 lets anyone read, write and execute. Avoid it on real servers.</p>' : "");
+        } catch (e) { $("#chOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $("#chIn", panel).addEventListener("input", update);
+      $$("[data-chmod]", panel).forEach((b) => b.onclick = () => { $("#chIn", panel).value = b.dataset.chmod; update(); });
+      update();
+    },
+
+    "subnet": (panel) => {
+      panel.innerHTML = field("IP / prefix (CIDR)", '<input type="text" id="snIn" value="192.168.1.0/24">') + '<div id="snOut"></div>';
+      const update = () => {
+        try {
+          const r = L.subnetCalc($("#snIn", panel).value);
+          $("#snOut", panel).innerHTML = metaTable([
+            ["Network address", r.network], ["Broadcast address", r.broadcast], ["Netmask", r.netmask],
+            ["First usable host", r.firstHost], ["Last usable host", r.lastHost],
+            ["Total addresses", r.totalHosts.toLocaleString()], ["Usable hosts", r.usableHosts.toLocaleString()],
+          ]);
+        } catch (e) { $("#snOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $("#snIn", panel).addEventListener("input", update);
+      update();
+    },
+
+    "color-convert": (panel) => {
+      panel.innerHTML = '<div class="row">' + field("Hex color", '<input type="text" id="ccIn" value="#7C5CFF">') +
+        field("Pick", '<input type="color" id="ccPick" value="#7c5cff">') + "</div>" +
+        '<div class="swatches"><div class="swatch" id="ccSwatch"></div></div><div id="ccOut"></div>';
+      const update = (fromPicker) => {
+        try {
+          if (fromPicker) $("#ccIn", panel).value = $("#ccPick", panel).value.toUpperCase();
+          const r = L.colorConvert($("#ccIn", panel).value);
+          $("#ccPick", panel).value = r.hex.toLowerCase();
+          const swatch = $("#ccSwatch", panel);
+          swatch.style.background = r.hex; swatch.style.color = "#fff"; swatch.textContent = r.hex;
+          $("#ccOut", panel).innerHTML = metaTable([["HEX", r.hex], ["RGB", r.rgb], ["HSL", r.hsl], ["CSS variable", r.cssVar]]);
+        } catch (e) { $("#ccOut", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>"; }
+      };
+      $("#ccIn", panel).addEventListener("input", () => update(false));
+      $("#ccPick", panel).addEventListener("input", () => update(true));
+      update(false);
+    },
+
+    "gradient": (panel) => {
+      panel.innerHTML = '<div class="row">' + field("From", '<input type="color" id="grFrom" value="#7c5cff">') +
+        field("To", '<input type="color" id="grTo" value="#ff8a5c">') +
+        field('Angle: <span id="grAngleLabel">135</span>°', '<input type="range" id="grAngle" min="0" max="360" value="135">') + "</div>" +
+        '<div class="gradient-preview" id="grPreview"></div>' +
+        actions(btn("grCopy", "Copy CSS", true) + btn("grRandom", "Random colors")) + outputBox("grOut");
+      const update = () => {
+        const css = L.gradientCss($("#grFrom", panel).value, $("#grTo", panel).value, $("#grAngle", panel).value);
+        $("#grAngleLabel", panel).textContent = $("#grAngle", panel).value;
+        $("#grPreview", panel).style.cssText = css;
+        $("#grOut", panel).textContent = css;
+        return css;
+      };
+      $$("input", panel).forEach((el) => el.addEventListener("input", update));
+      $("#grCopy", panel).onclick = () => copyText(update(), "Gradient CSS copied");
+      $("#grRandom", panel).onclick = () => {
+        const rand = () => "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+        $("#grFrom", panel).value = rand(); $("#grTo", panel).value = rand(); update();
+      };
+      update();
+    },
+
+    "meta-tags": (panel) => {
+      panel.innerHTML =
+        field("Page title", '<input type="text" id="mtTitle" placeholder="My Product — does one thing well">') +
+        field("Description", '<input type="text" id="mtDesc" placeholder="One clear sentence, under 160 characters.">') +
+        '<div class="row">' + field("Page URL", '<input type="text" id="mtUrl" placeholder="https://example.com/page">') +
+        field("Share image URL", '<input type="text" id="mtImage" placeholder="https://example.com/og.png">') + "</div>" +
+        actions(btn("mtCopy", "Copy meta tags", true)) + outputBox("mtOut");
+      const build = () => {
+        const out = L.buildMetaTags({ title: $("#mtTitle", panel).value, description: $("#mtDesc", panel).value,
+          url: $("#mtUrl", panel).value, image: $("#mtImage", panel).value });
+        $("#mtOut", panel).textContent = out;
+        return out;
+      };
+      $$("input", panel).forEach((el) => el.addEventListener("input", build));
+      $("#mtCopy", panel).onclick = () => copyText(build(), "Meta tags copied");
+      build();
+    },
+
+    "utm": (panel) => {
+      panel.innerHTML =
+        field("Destination URL", '<input type="text" id="utmUrl" placeholder="https://devbysaif.in/services">') +
+        '<div class="row">' + field("Source", '<input type="text" id="utmSource" placeholder="instagram">') +
+        field("Medium", '<input type="text" id="utmMedium" placeholder="social">') +
+        field("Campaign", '<input type="text" id="utmCampaign" placeholder="diwali-offer">') + "</div>" +
+        '<div class="row">' + field("Term (optional)", '<input type="text" id="utmTerm">') +
+        field("Content (optional)", '<input type="text" id="utmContent" placeholder="story-link">') + "</div>" +
+        actions(btn("utmCopy", "Copy tracked link", true)) + '<div id="utmMsg"></div>' + outputBox("utmOut");
+      const build = () => {
+        try {
+          const out = L.buildUtm($("#utmUrl", panel).value, { source: $("#utmSource", panel).value,
+            medium: $("#utmMedium", panel).value, campaign: $("#utmCampaign", panel).value,
+            term: $("#utmTerm", panel).value, content: $("#utmContent", panel).value });
+          $("#utmOut", panel).textContent = out;
+          $("#utmMsg", panel).innerHTML = "";
+          return out;
+        } catch (e) {
+          $("#utmMsg", panel).innerHTML = '<p class="error">' + esc(e.message) + "</p>";
+          return "";
+        }
+      };
+      $$("input", panel).forEach((el) => el.addEventListener("input", build));
+      $("#utmCopy", panel).onclick = () => { const out = build(); if (out) copyText(out, "Tracked link copied"); };
+    },
+
+    "slug": (panel) => {
+      panel.innerHTML = field("Title", '<input type="text" id="slugIn" placeholder="10 Best AI Tools for Small Businesses in 2026!">') +
+        actions(btn("slugCopy", "Copy slug", true)) + outputBox("slugOut");
+      const update = () => {
+        const out = L.slugify($("#slugIn", panel).value);
+        $("#slugOut", panel).textContent = out || "your-url-slug";
+        return out;
+      };
+      $("#slugIn", panel).addEventListener("input", update);
+      $("#slugCopy", panel).onclick = () => copyText(update(), "Slug copied");
+      update();
+    },
+
+    "line-tools": (panel) => {
+      panel.innerHTML = field("Lines", textArea("ltIn", "apple\nbanana\napple\ncherry\nbanana", true)) +
+        '<div class="actions">' +
+        [["dedupe", "Remove duplicates"], ["sort", "Sort A–Z"], ["sort-desc", "Sort Z–A"], ["reverse", "Reverse"],
+         ["trim", "Trim + remove blanks"], ["number", "Number lines"], ["shuffle", "Shuffle"]]
+          .map(([mode, label]) => '<button type="button" class="btn btn-small" data-lines="' + mode + '">' + label + "</button>").join("") +
+        btn("ltCopy", "Copy result", true) + "</div>" +
+        '<p class="note" id="ltNote"></p>' + outputBox("ltOut", true);
+      $$("[data-lines]", panel).forEach((b) => b.onclick = () => {
+        const before = $("#ltIn", panel).value.split("\n").length;
+        const out = L.lineTools($("#ltIn", panel).value, b.dataset.lines);
+        $("#ltOut", panel).textContent = out;
+        $("#ltNote", panel).textContent = before + " line(s) in → " + (out ? out.split("\n").length : 0) + " line(s) out.";
+      });
+      $("#ltCopy", panel).onclick = () => copyText($("#ltOut", panel).textContent, "Copied");
+    },
+
+    "find-replace": (panel) => {
+      panel.innerHTML = field("Text", textArea("frIn", "Paste your text here…", true)) +
+        '<div class="row">' + field("Find", '<input type="text" id="frFind">') +
+        field("Replace with", '<input type="text" id="frReplace">') + "</div>" +
+        '<div class="row"><label class="check"><input type="checkbox" id="frRegex"> Regex</label>' +
+        '<label class="check"><input type="checkbox" id="frCase"> Match case</label></div>' +
+        actions(btn("frGo", "Replace all", true) + btn("frCopy", "Copy result")) +
+        '<p class="note" id="frNote"></p>' + outputBox("frOut", true);
+      const run = () => {
+        try {
+          const r = L.findReplace($("#frIn", panel).value, $("#frFind", panel).value, $("#frReplace", panel).value,
+            $("#frRegex", panel).checked, $("#frCase", panel).checked);
+          $("#frOut", panel).textContent = r.text;
+          $("#frNote", panel).textContent = r.count + " replacement(s) made.";
+          return r.text;
+        } catch (e) {
+          $("#frNote", panel).textContent = "Invalid pattern: " + e.message;
+          return "";
+        }
+      };
+      $("#frGo", panel).onclick = run;
+      $("#frCopy", panel).onclick = () => copyText($("#frOut", panel).textContent, "Copied");
+    },
+
+    "invoice": (panel) => {
+      panel.innerHTML =
+        '<div class="row">' + field("Your business", '<input type="text" id="invFrom" placeholder="Your name / business">') +
+        field("Client", '<input type="text" id="invTo" placeholder="Client name">') +
+        field("Invoice no.", '<input type="text" id="invNo" value="INV-001">') + "</div>" +
+        field("Items — one per line: name, qty, rate", textArea("invItems", "Website design, 1, 25000\nAI chatbot setup, 1, 15000\nHosting (yearly), 1, 3000", true)) +
+        '<div class="row">' + field("GST %", '<select id="invGst"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select>') + "</div>" +
+        actions(btn("invPrint", "Print / Save as PDF", true)) + '<div id="invPreview" class="md-preview"></div>' +
+        '<p class="note">Simple invoice for freelancers. Add your GSTIN and bank/UPI details before sending if you need them.</p>';
+      const build = () => {
+        const items = $("#invItems", panel).value.split("\n").map((line) => {
+          const parts = line.split(",").map((s) => s.trim());
+          return { name: parts[0], qty: Number(parts[1]) || 1, rate: Number(parts[2]) || 0 };
+        });
+        const r = L.invoiceTotals(items, $("#invGst", panel).value);
+        const words = L.numberToWordsIndian(Math.round(r.total));
+        const html = "<h2>Invoice " + esc($("#invNo", panel).value) + "</h2>" +
+          "<p><strong>From:</strong> " + esc($("#invFrom", panel).value || "—") + "<br><strong>To:</strong> " + esc($("#invTo", panel).value || "—") +
+          "<br><strong>Date:</strong> " + new Date().toLocaleDateString("en-IN") + "</p>" +
+          '<table class="meta-table"><tr><td>Item</td><td>Qty × Rate = Amount</td></tr>' +
+          r.lines.map((i) => "<tr><td>" + esc(i.name) + "</td><td>" + i.qty + " × " + money(i.rate) + " = " + money(i.amount) + "</td></tr>").join("") +
+          "<tr><td>Subtotal</td><td>" + money(r.subtotal) + "</td></tr>" +
+          "<tr><td>GST</td><td>" + money(r.gst) + "</td></tr>" +
+          "<tr><td><strong>Total</strong></td><td><strong>" + money(r.total) + "</strong></td></tr></table>" +
+          "<p><em>" + esc(words) + " Rupees Only</em></p>";
+        $("#invPreview", panel).innerHTML = html;
+        return html;
+      };
+      $$("input,textarea,select", panel).forEach((el) => el.addEventListener("input", build));
+      $("#invPrint", panel).onclick = () => {
+        const win = window.open("", "_blank");
+        if (!win) { toast("Allow pop-ups to print"); return; }
+        win.document.write("<title>Invoice</title><style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6}table{width:100%;border-collapse:collapse}td{border-top:1px solid #ddd;padding:8px 6px}</style>" + build());
+        win.document.close(); win.focus(); win.print();
+      };
+      build();
+    },
+
+    "signature": (panel) => {
+      panel.innerHTML = '<canvas id="sigCanvas" class="sig-canvas" width="900" height="320" aria-label="Draw your signature"></canvas>' +
+        '<div class="row">' + field("Pen color", '<input type="color" id="sigColor" value="#1a1a2e">') +
+        field('Pen size: <span id="sigSizeLabel">3</span>', '<input type="range" id="sigSize" min="1" max="10" value="3">') + "</div>" +
+        actions(btn("sigDownload", "Download transparent PNG", true) + btn("sigClear", "Clear")) +
+        '<p class="note">Draw with mouse or finger. The PNG has a transparent background, ready to place on documents.</p>';
+      const canvas = $("#sigCanvas", panel);
+      const ctx = canvas.getContext("2d");
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      let drawing = false, last = null;
+      const pos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const point = e.touches ? e.touches[0] : e;
+        return { x: (point.clientX - rect.left) * canvas.width / rect.width,
+                 y: (point.clientY - rect.top) * canvas.height / rect.height };
+      };
+      const start = (e) => { drawing = true; last = pos(e); e.preventDefault(); };
+      const move = (e) => {
+        if (!drawing) return;
+        const p = pos(e);
+        ctx.strokeStyle = $("#sigColor", panel).value;
+        ctx.lineWidth = Number($("#sigSize", panel).value) * 2;
+        ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+        last = p; e.preventDefault();
+      };
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", () => { drawing = false; });
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", () => { drawing = false; });
+      $("#sigSize", panel).addEventListener("input", (e) => { $("#sigSizeLabel", panel).textContent = e.target.value; });
+      $("#sigClear", panel).onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+      $("#sigDownload", panel).onclick = () => canvas.toBlob((blob) => download(blob, "signature.png"), "image/png");
+    },
+
+    "text-speech": (panel) => {
+      panel.innerHTML = field("Text to read aloud", textArea("ttsIn", "Paste an article, notes or a script…", true)) +
+        '<div class="row">' + field("Voice", '<select id="ttsVoice"></select>') +
+        field('Speed: <span id="ttsRateLabel">1</span>x', '<input type="range" id="ttsRate" min="0.5" max="2" step="0.1" value="1">') + "</div>" +
+        actions(btn("ttsPlay", "▶ Speak", true) + btn("ttsStop", "Stop")) +
+        '<p class="note">Uses your browser\'s built-in voices. Quality and languages depend on your device. Text is not uploaded.</p>';
+      const fillVoices = () => {
+        const voices = speechSynthesis.getVoices();
+        $("#ttsVoice", panel).innerHTML = voices.length
+          ? voices.map((v, i) => '<option value="' + i + '">' + esc(v.name) + " (" + esc(v.lang) + ")</option>").join("")
+          : "<option>Default voice</option>";
+      };
+      if ("speechSynthesis" in window) {
+        fillVoices();
+        speechSynthesis.onvoiceschanged = fillVoices;
+      } else {
+        panel.insertAdjacentHTML("beforeend", '<p class="error">This browser does not support text to speech.</p>');
+      }
+      $("#ttsRate", panel).addEventListener("input", (e) => { $("#ttsRateLabel", panel).textContent = e.target.value; });
+      $("#ttsPlay", panel).onclick = () => {
+        if (!("speechSynthesis" in window)) return;
+        speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance($("#ttsIn", panel).value);
+        const voices = speechSynthesis.getVoices();
+        const chosen = voices[Number($("#ttsVoice", panel).value)];
+        if (chosen) utter.voice = chosen;
+        utter.rate = Number($("#ttsRate", panel).value);
+        speechSynthesis.speak(utter);
+      };
+      $("#ttsStop", panel).onclick = () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+    },
   };
 
   /* ---------- search palette ---------- */
@@ -1044,6 +1631,7 @@
     else if (name.endsWith(".pdf")) openTool("pdf-merge", file);
     else if (name.endsWith(".json")) openTool("json", file);
     else if (name.endsWith(".md") || name.endsWith(".markdown")) openTool("markdown", file);
+    else if (name.endsWith(".csv")) openTool("csv-json", file);
     else if (name.endsWith(".txt")) openTool("word-counter", file);
     else toast("That file type is not supported yet — try a photo, PDF, JSON or text file");
   }

@@ -1,6 +1,6 @@
 # LocalBench
 
-**28 free browser tools that never upload your files.** Strip AI and photo metadata, merge PDFs, format JSON, count tokens, generate QR codes — everything runs locally in your browser tab. No sign-up, no server, no tracking of what you type.
+**53 free browser tools that never upload your files.** Strip AI and photo metadata, merge PDFs, format JSON, convert units, make invoices, generate QR codes — everything runs locally in your browser tab. No sign-up, no server, no tracking of what you type.
 
 Live site: https://saifmodan2006.github.io/localbench/
 
@@ -19,22 +19,34 @@ Most "free online tools" upload your photos and documents to a server you know n
 - **Token Counter** — estimate token usage before pasting into an AI model
 - **AI Text Cleaner** — rule-based removal of filler phrases and stiff formatting (honest limits stated in the tool)
 - **Image Prompt Generator** — build detailed AI image prompts from simple ingredients
+- **Text to Speech** — listen to text read aloud by your browser
 
 ### Documents
 - **Merge PDF** · **Split / Extract PDF Pages** · **Images to PDF**
 - **PDF Metadata Editor** — view, edit or wipe title/author/creator/producer
 - **Markdown Preview** — render, copy HTML, print to PDF
 - **Word Counter** — words, characters, sentences, reading time
+- **Line Tools** — dedupe, sort, reverse, trim, number lines
+- **Find & Replace** — plain or regex, with replacement count
+- **Invoice Generator** — GST invoice with items, totals and amount in words; print/PDF
+- **Signature Maker** — draw and download a transparent PNG
 
 ### Developer
 - **JSON Formatter** · **Base64** · **URL Encode/Decode** · **JWT Decoder**
 - **UUID Generator** · **Hash Generator** (SHA-1/256/384/512, text or file)
 - **Regex Tester** · **Timestamp Converter** · **Diff Checker**
+- **CSV ⇄ JSON** · **SQL Formatter** · **Cron Explainer**
+- **Chmod Calculator** · **IP Subnet Calculator** · **Favicon Generator**
+- **Color Converter** · **CSS Gradient Generator** · **Meta Tag Generator**
+- **UTM Link Builder** · **Slug Generator**
 
 ### Everyday & Business
 - **GST Calculator** (CGST/SGST or IGST) · **EMI Calculator**
 - **QR Code Generator** · **Password Generator** · **Color Palette**
-- **Image Resizer & Compressor** · **Case Converter** · **Lorem Ipsum Generator**
+- **Image Resizer & Compressor** · **Image Format Converter** (JPG/PNG/WebP)
+- **Unit Converter** · **Percentage** · **Age** · **Date Difference** · **BMI** calculators
+- **Number to Words (Indian lakh/crore)** · **Timer / Stopwatch / Pomodoro**
+- **Case Converter** · **Lorem Ipsum Generator**
 
 Plus: drag-and-drop file routing, Ctrl/Cmd-K search, favorites and recents kept only in your browser, and a mobile bottom navigation.
 
@@ -43,7 +55,7 @@ Plus: drag-and-drop file routing, Ctrl/Cmd-K search, favorites and recents kept 
 - Files are read and processed on your device. Nothing is uploaded.
 - No account, no analytics on your inputs, no history after the tab closes.
 - Favorites/recents use `localStorage` in your browser only.
-- Two small libraries (pdf-lib for PDFs, qrcode for QR codes) load from a CDN the first time you open those tools. Your files still never leave the device.
+- Fonts (Fraunces, Outfit, JetBrains Mono) and two small libraries (pdf-lib for PDFs, qrcode for QR codes) load from a CDN the first time you open those tools. Your files still never leave the device.
 
 ## Run it locally
 
@@ -68,7 +80,7 @@ node tests/logic.test.js
 
 ```
 index.html        page shell
-css/styles.css    dark workbench UI
+css/styles.css    light, colorful textured UI
 js/logic.js       pure, tested tool logic (browser + Node)
 js/app.js         tool registry, rendering, file handling
 tests/            Node tests for the logic layer
