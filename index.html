@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalBench — private browser tools that never upload your files</title>
+<meta name="description" content="28 free open-source browser tools: AI metadata remover, PDF merge and split, JSON formatter, QR generator, GST calculator and more. Everything runs locally. No sign-up, no uploads.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 8h7v16H8zM17 8h7v7h-7zM17 17h7v7h-7z' fill='%23b6f09c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Categories">
+    <a class="brand" href="#" id="brandHome" aria-label="LocalBench home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">Local<em>Bench</em></span>
+    </a>
+    <p class="rail-note">A private workbench in your browser. Files stay on this device.</p>
+    <nav class="rail-nav" id="railNav"></nav>
+    <div class="rail-foot">
+      <span class="status-dot" aria-hidden="true"></span> 100% local processing
+      <a href="https://devbysaif.in/" target="_blank" rel="noopener">devbysaif.in</a>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="topbar">
+      <button class="search-launch" id="searchLaunch" type="button" aria-label="Search tools">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search 28 tools…</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="topbar-actions">
+        <span class="pill pill-live">No uploads</span>
+        <span class="pill">No sign-up</span>
+        <a class="pill pill-link" href="https://github.com/saifmodan2006/localbench" target="_blank" rel="noopener">Open source</a>
+      </div>
+    </header>
+
+    <section id="homeView">
+      <div class="hero">
+        <p class="eyebrow">// FREE · OPEN SOURCE · RUNS ON YOUR DEVICE</p>
+        <h1>Everyday tools.<br><span class="hl">Zero uploads.</span></h1>
+        <p class="lede">Strip AI and photo metadata, merge PDFs, format JSON, count tokens, make QR codes — 28 small tools that work entirely in this tab. Close the tab and everything you typed is gone.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-open-tool="metadata-remover">Remove photo metadata</button>
+          <button class="btn" type="button" data-scroll-to="allTools">Browse all tools</button>
+        </div>
+        <div class="hero-stats" aria-label="Highlights">
+          <div><strong>28</strong><span>working tools</span></div>
+          <div><strong>0</strong><span>files uploaded</span></div>
+          <div><strong>MIT</strong><span>open-source license</span></div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop a file to open the right tool">
+        <div class="drop-icon" aria-hidden="true">＋</div>
+        <div>
+          <strong>Drop a file here</strong>
+          <p>Photo → metadata remover · PDF → PDF tools · JSON or text → matching tool. It never leaves this device.</p>
+        </div>
+        <span class="drop-types">JPG · PNG · PDF · JSON · MD · TXT</span>
+        <input type="file" id="dropInput" hidden>
+      </div>
+
+      <section class="strip" id="workspaceStrip" aria-label="Your workspace"></section>
+
+      <section class="section" id="allTools">
+        <div class="section-head">
+          <h2>All tools</h2>
+          <div class="chips" id="categoryChips" role="tablist" aria-label="Filter by category"></div>
+        </div>
+        <div class="grid" id="toolGrid"></div>
+        <p class="empty" id="gridEmpty" hidden>No tools match that filter yet.</p>
+      </section>
+
+      <section class="privacy">
+        <p class="eyebrow">// PRIVACY, PLAINLY</p>
+        <h2>Your files never<br>leave this tab.</h2>
+        <div class="privacy-grid">
+          <div><h3>Local by design</h3><p>Every tool runs with browser APIs on your device. There is no server to upload to.</p></div>
+          <div><h3>No account</h3><p>No sign-up, no tracking of what you type, no history kept after you close the tab.</p></div>
+          <div><h3>Open source</h3><p>Read every line, fork it, or host your own copy. MIT licensed.</p></div>
+          <div><h3>Honest limits</h3><p>Token counts are estimates. Text cleanup is rule-based. Each tool says what it can and cannot do.</p></div>
+        </div>
+      </section>
+
+      <section class="section faq" aria-label="Frequently asked questions">
+        <div class="section-head"><h2>Questions</h2></div>
+        <details><summary>Does LocalBench upload my photos or PDFs?</summary><p>No. Files are read by your browser and processed on your device. Nothing is sent anywhere.</p></details>
+        <details><summary>What does the AI metadata remover actually remove?</summary><p>It re-encodes the image from its pixels, which drops EXIF, GPS location, camera details, XMP/IPTC tags and embedded AI-generation metadata. For PDFs it clears title, author, creator and producer fields.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. It is open source under the MIT license. If it helps you, a star on GitHub is appreciated.</p></details>
+        <details><summary>Can I use it offline?</summary><p>After the first load, most tools keep working offline. PDF and QR tools load a small library from a CDN the first time you open them.</p></details>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-brand">Local<em>Bench</em></div>
+        <p>Built by a Full Stack AI Engineer in Ahmedabad, India. <a href="https://devbysaif.in/" target="_blank" rel="noopener">devbysaif.in</a> · <a href="mailto:saifmodan000@gmail.com">saifmodan000@gmail.com</a></p>
+        <p class="footer-small">Original open-source project. Inspired by the idea of private browser utilities; no code, text or assets copied from any other site.</p>
+      </footer>
+    </section>
+
+    <section id="toolView" hidden aria-live="polite">
+      <button class="back" id="backBtn" type="button">← All tools</button>
+      <div class="tool-head">
+        <div>
+          <p class="eyebrow" id="toolCategory"></p>
+          <h2 id="toolTitle"></h2>
+          <p class="tool-desc" id="toolDesc"></p>
+        </div>
+        <button class="fav-btn" id="toolFav" type="button" aria-label="Save to favorites">☆</button>
+      </div>
+      <div class="tool-panel" id="toolPanel"></div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="Mobile">
+  <button type="button" data-nav="home" class="active"><span>⌂</span>Home</button>
+  <button type="button" data-nav="browse"><span>▦</span>Browse</button>
+  <button type="button" data-nav="search" class="nav-search"><span>⌕</span>Search</button>
+  <button type="button" data-nav="recent"><span>↺</span>Recent</button>
+  <button type="button" data-nav="favorites"><span>★</span>Saved</button>
+</nav>
+
+<div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Search tools">
+  <div class="palette-box">
+    <input id="paletteInput" type="search" placeholder="Search tools — try “pdf”, “metadata”, “gst”…" aria-label="Search tools">
+    <div class="palette-results" id="paletteResults"></div>
+    <p class="palette-hint">Enter opens the first result · Esc closes</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
